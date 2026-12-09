@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>03 CSS 最强大属性 background 的 8 种核心技巧</title>
+<style>
+body{max-width:860px;margin:0 auto;padding:32px 24px;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8;color:#232324;font-size:16px}
+img{max-width:100%;height:auto;display:block;margin:16px 0}
+pre{background:#f6f8fa;padding:16px;border-radius:6px;overflow:auto}
+code{background:#f6f8fa;padding:2px 5px;border-radius:3px;font-size:14px}
+pre code{background:none;padding:0}
+h1,h2,h3{border-bottom:1px solid #eee;padding-bottom:8px;margin-top:32px}
+blockquote{border-left:4px solid #ddd;margin:16px 0;padding:8px 16px;color:#666;background:#fafafa}
+a{color:#1e6fff;text-decoration:none}
+</style></head><body>
+<h1>03. CSS 最强大属性 background 的 8 种核心技巧</h1>
+<p style="color:#888;font-size:13px">来源: <a href="https://juejin.cn/book/7052964245259943948/section/7053291022368915488">https://juejin.cn/book/7052964245259943948/section/7053291022368915488</a></p>
+<p>背景 <code>background</code> 可以说是 CSS 中，最为大放异彩的一个属性了。</p>
+<p>想要真正掌握 <code>background</code>，我们需要明确一点，它不仅仅只是一个可以设置背景色那么简单的属性。</p>
+<p>整个 <code>background</code> 家族，其实囊括了非常多的东西，可以完成的事情也五花八门，下面罗列的是 CSS background 中最为基础的内容。</p>
+<ul>
+<li>
+<p><code>background</code> 设置纯色或者图片，譬如 <code>background: #000</code>、<code>background: url(image.png)</code>。</p>
+</li>
+<li>
+<p><code>background</code> 设置渐变，包含了：</p>
+<ul>
+<li>线性渐变 <code>background: linear-gradient(#fff, #000)</code> ；</li>
+<li>径向渐变 <code>background: radial-gradient(#fff, #000)</code> ；</li>
+<li>角向渐变 <code>background: conic-gradient(#fff, #000)</code> ；</li>
+<li>重复渐变 <code>background: repeating-linear-gradient</code>、<code>repeating-radial-gradient</code>、<code>repeating-conic-gradient</code>。</li>
+</ul>
+</li>
+</ul>
+<p>在日常中，与 background 相关的，我们使用最多的应该就是下面 4 种：背景基础、线性渐变、径向渐变和角向渐变。虽然基础，但并不代表容易，接下来就让我们一起学习这 4 种 background 以及相关的核心技巧。这就开始本节的学习之旅吧，Let's go！</p>
+<h2>背景基础</h2>
+<ul>
+<li>纯色背景 <code>background: #000</code>：</li>
+</ul>
+<p align="center"><img alt="" src="assets/cfc86fdaf9d7cdc4.jpg"/></p>
+<ul>
+<li>线性渐变 <code>background: linear-gradient(#fff, #000)</code> ：</li>
+</ul>
+<p align="center"><img alt="" src="assets/d0366156b9ff38fb.jpg"/></p>
+<ul>
+<li>径向渐变 <code>background: radial-gradient(#fff, #000)</code> ：</li>
+</ul>
+<p align="center"><img alt="" src="assets/1fc106faf639bbb0.jpg"/></p>
+<ul>
+<li>角向渐变 <code>background: conic-gradient(#fff, #000)</code> ：</li>
+</ul>
+<p align="center"><img alt="" src="assets/3c20cabfd5a5e5de.jpg"/></p>
+<p>对于 background，我们需要注意以下几点。</p>
+<ul>
+<li>background 不仅仅用于展示图片，或者是展示单个颜色，它的渐变部分语法，才是整个 background 的核心。</li>
+<li>background 是支持多重渐变的叠加的，这一点非常重要，它不仅仅只能是单个的线性渐变或者单个的径向渐变，是可以将它们组合在一起使用的。</li>
+<li>复杂场景下，灵活使用 <code>repeating-linear-gradeint</code>（<code>repeating-radial-gradeint</code>），它能减少很多代码量。</li>
+<li>CSS 中存在一种透明色<code>transparent</code> ，在渐变中，学会使用透明色非常重要。</li>
+</ul>
+<p>下面，从 <code>linear-gradient</code> 开始，我们一步一步深入背景。</p>
+<h2><code>linear-gradient</code> 线性渐变</h2>
+<p><code>linear-gradient</code> 为线性渐变。最常见的就是一种颜色到另外一种颜色的变化：</p>
+<pre><code class="hljs language-css">{
+    <span class="hljs-attribute">background</span>: <span class="hljs-built_in">linear-gradient</span>(<span class="hljs-number">#fff</span>, <span class="hljs-number">#000</span>);
+}
+</code></pre>
+<p align="center"><img alt="" src="assets/37922ce62ad3666b.jpg"/></p>
+<h3>技巧一：渐变的颜色可以是透明色（transparent）</h3>
+<p>我们改造一下代码：</p>
+<pre><code class="hljs language-css">{
+    <span class="hljs-attribute">background</span>: <span class="hljs-built_in">linear-gradient</span>(<span class="hljs-number">#fff</span>, transparent);
+}
+</code></pre>
+<p>将底色设置为一个非透明颜色，棕色，这样明显一点，看一下效果：</p>
+<p align="center"><img alt="" src="assets/a9b0e02fbb7ad3e3.jpg"/></p>
+<p>那么设置为透明色有什么作用呢？看看这样一张图：</p>
+<p align="center"><img alt="" src="assets/7b495d25e6ee0b67.jpg"/></p>
+<p>当我们需要实现这样一种遮罩效果的时候，就可以使用从白色到透明色的渐变，通过叠加在元素上方的方式，实现该效果。核心代码如下：</p>
+<pre><code class="hljs language-html"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"g-container"</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">ul</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Button<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Button<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Button<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Button<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Button<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Button<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+</code></pre>
+<pre><code class="hljs language-css"><span class="hljs-selector-class">.g-container</span> {
+    ...
+    
+    &amp;<span class="hljs-selector-pseudo">::before</span> {
+        <span class="hljs-attribute">content</span>: <span class="hljs-string">""</span>;
+        <span class="hljs-attribute">position</span>: absolute;
+        <span class="hljs-attribute">right</span>: <span class="hljs-number">0</span>;
+        <span class="hljs-attribute">bottom</span>: <span class="hljs-number">0</span>;
+        <span class="hljs-attribute">top</span>: <span class="hljs-number">0</span>;
+        <span class="hljs-attribute">width</span>: <span class="hljs-number">100px</span>;
+        <span class="hljs-attribute">background</span>: <span class="hljs-built_in">linear-gradient</span>(<span class="hljs-number">90deg</span>, transparent, <span class="hljs-number">#fff</span>);
+    }
+}
+</code></pre>
+<p>这样，我们就可以轻松实现这样的效果：</p>
+<p align="center"><img alt="" src="assets/d6ce805682f4bfe1.jpg"/></p>
+<p>这里的核心在于，<strong>透明色或者带透明度的颜色有助于展示出元素下方的内容，当看到一些渐变消失、递进消失的</strong> <strong>UI</strong> <strong>时，就可以考虑是否能够利用到带透明的渐变效果来实现。</strong></p>
+<blockquote>
+<p>完整的代码你可以戳这里：<a href="https://codepen.io/Chokcoco/pen/dyZJXEp" rel="nofollow noopener noreferrer" target="_blank">CodePen Demo -- Linear Gradient Mask &amp; Pointer-event</a></p>
+</blockquote>
+<h3>技巧二：渐变可以是从一种颜色直接到另外一种颜色</h3>
+<p>渐变不仅可以是渐变过渡，也可以是实色过渡，也就是一个颜色直接过渡到第二种颜色。</p>
+<pre><code class="hljs language-css">{
+    <span class="hljs-attribute">border</span>: <span class="hljs-number">2px</span> solid <span class="hljs-number">#000</span>;
+    <span class="hljs-attribute">background</span>: <span class="hljs-built_in">linear-gradient</span>(<span class="hljs-number">#fff</span> <span class="hljs-number">0%</span>, <span class="hljs-number">#fff</span> <span class="hljs-number">50%</span>, <span class="hljs-number">#f00</span> <span class="hljs-number">50%</span>, <span class="hljs-number">#f00</span> <span class="hljs-number">100%</span>);
+}
+</code></pre>
+<p align="center"><img alt="" src="assets/ccf0c82e315a2627.jpg"/></p>
+<p>这里设置了前 50% 为白色，后 50% 为红色。</p>
+<p>利用这个技巧，可以做的事情就非常多了。譬如利用渐变实现一个三角形图形，我们可以给上述渐变效果增加一个 45° 的角度，并且结合技巧一，将其中一种颜色设置为<strong>透明</strong>：</p>
+<pre><code class="hljs language-css">{
+    <span class="hljs-attribute">background</span>: <span class="hljs-built_in">linear-gradient</span>(<span class="hljs-number">45deg</span>, <span class="hljs-number">#f00</span> <span class="hljs-number">0%</span>, <span class="hljs-number">#f00</span> <span class="hljs-number">50%</span>, transparent <span class="hljs-number">50%</span>, transparent <span class="hljs-number">100%</span>);
+}
+</code></pre>
+<p>这样，我们就得到了一个三角形：</p>
+<p align="center"><img alt="" src="assets/935db05122f4adec.jpg"/></p>
+<h3>技巧三：渐变是可以叠加多层的</h3>
+<p>基于上述的利用渐变实现三角形这个技巧继续，如果我们在一个图形的四个角，都利用上这个技巧呢？</p>
+<p>这里就可以引入渐变的第三个技巧，<strong>渐变是可以叠加多层的</strong>。</p>
+<p>我们在同一个 div 叠加 4 层线性渐变：</p>
+<pre><code class="hljs language-css"><span class="hljs-selector-class">.notching</span> { 
+    <span class="hljs-attribute">width</span>: <span class="hljs-number">200px</span>; 
+    <span class="hljs-attribute">height</span>: <span class="hljs-number">120px</span>; 
+    <span class="hljs-attribute">background</span>: 
+        <span class="hljs-built_in">linear-gradient</span>(<span class="hljs-number">135deg</span>, transparent <span class="hljs-number">15px</span>, deeppink <span class="hljs-number">0</span>), 
+        <span class="hljs-built_in">linear-gradient</span>(-<span class="hljs-number">135deg</span>, transparent <span class="hljs-number">15px</span>, deeppink <span class="hljs-number">0</span>), 
+        <span class="hljs-built_in">linear-gradient</span>(-<span class="hljs-number">45deg</span>, transparent <span class="hljs-number">15px</span>, deeppink <span class="hljs-number">0</span>), 
+        <span class="hljs-built_in">linear-gradient</span>(<span class="hljs-number">45deg</span>, transparent <span class="hljs-number">15px</span>, deeppink <span class="hljs-number">0</span>); 
+    <span class="hljs-attribute">background-size</span>: <span class="hljs-number">50%</span> <span class="hljs-number">50%</span>, <span class="hljs-number">50%</span> <span class="hljs-number">50%</span>, <span class="hljs-number">50%</span> <span class="hljs-number">50%</span>, <span class="hljs-number">50%</span> <span class="hljs-number">50%</span>; 
+    <span class="hljs-attribute">background-position</span>: top left, top right, bottom right, bottom left;
+    <span class="hljs-attribute">background-repeat</span>: no-repeat; 
+}
+</code></pre>
+<p>这样，我们就能得到一个内切角图形：</p>
+<p align="center"><img alt="" src="assets/dae1c6ed8036e23d.jpg"/></p>
+<p>这样的语法看着复杂，其实很好理解：</p>
+<p align="center"><img alt="" src="assets/a56b0bf2a1359866.jpg"/></p>
+<p>依次类推，第二组渐变的组成方式：</p>
+<p align="center"><img alt="" src="assets/cf19325a031e8036.jpg"/></p>
+<p>第三、第四组同理。当一些属性完全相同的时候，可以省略使用简写，譬如 <code>background-size: 50% 50%, 50% 50%, 50% 50%, 50% 50%</code>，由于每一组的 <code>background-size</code> 的值都是 <code>50% 50%</code>，所以可以简写成 <code>background-size: 50% 50%</code>。</p>
+<p>关于渐变的语法不做过多赘述，对于这些基础，大家在阅读的时候遇到障碍，可以去 MDN 补一补基础。</p>
+<h3>技巧四：利用 repeating-linear-gradient 节省代码</h3>
+<p>有的时候，我们需要用到不断重复的渐变。这个时候，除了 <code>background-repeat: repeat</code> 之外，官方还提供了一个 <code>repeating-linear-gradient</code>，可以创建一个由线性渐变重复组成的图形。</p>
+<p>常见于实现进度条形状的图形：</p>
+<pre><code class="hljs language-css">{
+    <span class="hljs-attribute">background</span>: 
+        <span class="hljs-built_in">repeating-linear-gradient</span>(
+            <span class="hljs-number">45deg</span>, 
+            <span class="hljs-number">#f06a0e</span>, 
+            <span class="hljs-number">#f06a0e</span> <span class="hljs-number">11px</span>, 
+            transparent <span class="hljs-number">11px</span>, 
+            transparent <span class="hljs-number">20px</span>
+        );
+}
+</code></pre>
+<p>效果如下：</p>
+<p align="center"><img alt="" src="assets/9cea0a5c7a0c81cf.jpg"/></p>
+<p>我们看下，如果不是 <code>repeating-linear-gradient</code>，是什么形状：</p>
+<pre><code class="hljs language-css">{
+    <span class="hljs-attribute">background</span>: 
+        <span class="hljs-built_in">linear-gradient</span>(
+            <span class="hljs-number">45deg</span>, 
+            <span class="hljs-number">#f06a0e</span>, 
+            <span class="hljs-number">#f06a0e</span> <span class="hljs-number">11px</span>, 
+            transparent <span class="hljs-number">11px</span>, 
+            transparent <span class="hljs-number">20px</span>
+        );
+}
+</code></pre>
+<p>仅仅是这样而已：</p>
+<p align="center"><img alt="" src="assets/34817f915b141e1e.jpg"/></p>
+<p><code>repeating-linear-gradient</code> 做了什么事情呢？其实是按照每 11px 安排一段 <code>#f06a0e</code>，每 9px 安排一段 <code>transparent</code>。</p>
+<p>如果只用 <code>linear-gradient</code>，想要实现上述图形，我们多补充几段：</p>
+<pre><code class="hljs language-css">{
+    <span class="hljs-attribute">background</span>: 
+        <span class="hljs-built_in">linear-gradient</span>(
+            <span class="hljs-number">45deg</span>, 
+            <span class="hljs-number">#f06a0e</span>, 
+            <span class="hljs-number">#f06a0e</span> <span class="hljs-number">11px</span>, 
+            transparent <span class="hljs-number">11px</span>, 
+            transparent <span class="hljs-number">20px</span>, 
+            <span class="hljs-number">#f06a0e</span> <span class="hljs-number">20px</span>, 
+            <span class="hljs-number">#f06a0e</span> <span class="hljs-number">31px</span>, 
+            transparent <span class="hljs-number">31px</span>, 
+            transparent <span class="hljs-number">40px</span>,
+            <span class="hljs-number">#f06a0e</span> <span class="hljs-number">40px</span>, 
+            <span class="hljs-number">#f06a0e</span> <span class="hljs-number">51px</span>, 
+            transparent <span class="hljs-number">51px</span>, 
+            transparent <span class="hljs-number">60px</span>
+        );
+}
+</code></pre>
+<p>效果如下：</p>
+<p align="center"><img alt="" src="assets/ad5183f91f16d488.jpg"/></p>
+<p>分析一下代码，<code>repeating-linear-gradient</code> 只是在根据长度规律，不断重复一个片段：</p>
+<p align="center"><img alt="" src="assets/254cdc179b58abdd.jpg"/></p>
+<p>好，通过线性渐变，我们可以得到 CSS 渐变的几个特点，简单总结一下：</p>
+<ol>
+<li>渐变的颜色可以是透明色；</li>
+<li>渐变可以是从一种颜色直接到另外一种颜色，不需要有过渡状态；</li>
+<li>渐变是可以叠加多层的；</li>
+<li>利用 repeating-linear-gradient 节省代码，实现片段的重复。</li>
+</ol>
+<h2><code>radial-gradient</code> 径向渐变</h2>
+<p>好，接下来我们讲讲 <code>radial-gradient</code> 径向渐变，其实上述 4 个技巧放在径向渐变也是适用的，所以，这里我们讲一些不同的。</p>
+<h3>技巧五：预留衔接空间消除渐变产生的锯齿</h3>
+<p>在使用渐变生成不同颜色的直接过渡时，非常容易就会产生锯齿效果。</p>
+<p>看下面这样一种场景：</p>
+<pre><code class="hljs language-css"><span class="hljs-selector-tag">div</span> {
+    <span class="hljs-attribute">width</span>: <span class="hljs-number">400px</span>;
+    <span class="hljs-attribute">height</span>: <span class="hljs-number">400px</span>;
+    <span class="hljs-attribute">background</span>: <span class="hljs-built_in">radial-gradient</span>(<span class="hljs-number">#9c27b0</span> <span class="hljs-number">0%</span>, <span class="hljs-number">#9c27b0</span> <span class="hljs-number">47%</span>, <span class="hljs-number">#ffeb3b</span> <span class="hljs-number">47%</span>, <span class="hljs-number">#ffeb3b</span> <span class="hljs-number">100%</span>);
+}
+</code></pre>
+<p>使用 <code>radial-gradient(#9c27b0 0%, #9c27b0 47%, #ffeb3b 47%, #ffeb3b 100%)</code> 生成的一个图形，从一种颜色直接到另外一种颜色，但是，仔细看看衔接处，会发现有非常明显的锯齿效果。</p>
+<p align="center"><img alt="" src="assets/9cf609b2315cb2b2.jpg"/></p>
+<p>遇到此类问题的解决方案是：<strong>在衔接处，适当留出一些渐变空间</strong>。我们简单改造一下上述代码：</p>
+<pre><code class="hljs language-css"><span class="hljs-selector-tag">div</span> {
+    <span class="hljs-attribute">width</span>: <span class="hljs-number">400px</span>;
+    <span class="hljs-attribute">height</span>: <span class="hljs-number">400px</span>;
+    <span class="hljs-attribute">background</span>: <span class="hljs-built_in">radial-gradient</span>(<span class="hljs-number">#9c27b0</span> <span class="hljs-number">0%</span>, <span class="hljs-number">#9c27b0</span> <span class="hljs-number">47%</span>, <span class="hljs-number">#ffeb3b</span> <span class="hljs-number">47.3%</span>, <span class="hljs-number">#ffeb3b</span> <span class="hljs-number">100%</span>);
+}
+</code></pre>
+<p>仔细看上面的代码，将从 47% 到 47% 的一个变化，改为了 从 47% 到 47.3%，这多出来的 0.3% 就是为了消除锯齿的，实际改变后的效果：</p>
+<p align="center"><img alt="" src="assets/cd067a9ab910f6f7.jpg"/></p>
+<blockquote>
+<p>完整的代码你可以戳这里：<a href="https://codepen.io/Chokcoco/pen/wvPErBo" rel="nofollow noopener noreferrer" target="_blank">CodePen Demo -- Remove aliasing from gradients</a></p>
+</blockquote>
+<p>当然，这里的 <code>0.3%</code> 不是写死的，需要根据具体使用的情况灵活调试，可以多调试选取既不会看出模糊，又能尽可能消除锯齿的一个范围幅度。</p>
+<h3>技巧六：利用多层渐变组合图形</h3>
+<p>这是渐变当中比较耗费脑力的一个技巧。</p>
+<p>上面我们讲了，渐变可以叠加多层，那么，除了利用多层渐变图形，实现所需图形的各个部分，拼接成完整的图形。也可以在此基础上，利用它们的重叠效果，叠加出我们要的图形。（<strong>差异点在于多层渐变图层之间，是否有重叠关系</strong>。）</p>
+<p>此技巧多用于实现优惠券边框。</p>
+<p>在 CSS 中，想要实现波浪效果，波浪边框是比较复杂的。其中，利用多层径向渐变叠加，是一种方法。假设我们想使用 CSS 实现如下造型：</p>
+<p align="center"><img alt="" src="assets/1ab715b7236175bf.jpg"/></p>
+<p>难点就在于，右侧的波浪边框的实现，这里，其实运用的是两层径向渐变的叠加实现。如何叠加实现波浪边框呢？看看代码：</p>
+<pre><code class="hljs language-css"><span class="hljs-selector-tag">body</span> {
+    <span class="hljs-attribute">position</span>: relative;
+    <span class="hljs-attribute">width</span>: <span class="hljs-number">100vw</span>;
+    <span class="hljs-attribute">height</span>: <span class="hljs-number">100vh</span>;
+    <span class="hljs-attribute">background</span>: <span class="hljs-built_in">linear-gradient</span>(<span class="hljs-number">180deg</span>, <span class="hljs-number">#607d8b</span>, <span class="hljs-number">#673ab7</span>), <span class="hljs-built_in">rgba</span>(<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, .<span class="hljs-number">5</span>);
+    <span class="hljs-attribute">background-size</span>: <span class="hljs-number">100%</span> <span class="hljs-number">50px</span>;
+    <span class="hljs-attribute">background-repeat</span>: no-repeat;
+    <span class="hljs-attribute">animation</span>: moveC <span class="hljs-number">10s</span> linear infinite;
+    
+    &amp;<span class="hljs-selector-pseudo">::before</span> {
+        <span class="hljs-attribute">content</span>: <span class="hljs-string">""</span>;
+        <span class="hljs-attribute">position</span>: absolute;
+        <span class="hljs-attribute">left</span>: <span class="hljs-number">0</span>;
+        <span class="hljs-attribute">top</span>: <span class="hljs-number">40px</span>;
+        <span class="hljs-attribute">right</span>: <span class="hljs-number">0</span>;
+        <span class="hljs-attribute">background-repeat</span>: repeat-x;
+        <span class="hljs-attribute">height</span>: <span class="hljs-number">10px</span>;
+        <span class="hljs-attribute">background-size</span>: <span class="hljs-number">20px</span> <span class="hljs-number">20px</span>;
+        <span class="hljs-attribute">background-image</span>: <span class="hljs-built_in">radial-gradient</span>(circle at <span class="hljs-number">10px</span> -<span class="hljs-number">5px</span>, transparent <span class="hljs-number">12px</span>, <span class="hljs-number">#fff</span> <span class="hljs-number">13px</span>, <span class="hljs-number">#fff</span> <span class="hljs-number">20px</span>);
+            
+    }
+    
+    &amp;<span class="hljs-selector-pseudo">::after</span> {
+        <span class="hljs-attribute">content</span>: <span class="hljs-string">""</span>;
+        <span class="hljs-attribute">position</span>: absolute;
+        <span class="hljs-attribute">left</span>: <span class="hljs-number">0</span>;
+        <span class="hljs-attribute">top</span>: <span class="hljs-number">35px</span>;
+        <span class="hljs-attribute">right</span>: <span class="hljs-number">0</span>;
+        <span class="hljs-attribute">background-repeat</span>: repeat-x;
+        <span class="hljs-attribute">height</span>: <span class="hljs-number">15px</span>;
+        <span class="hljs-attribute">background-size</span>: <span class="hljs-number">40px</span> <span class="hljs-number">20px</span>;
+        <span class="hljs-attribute">background-image</span>: <span class="hljs-built_in">radial-gradient</span>(circle at <span class="hljs-number">10px</span> <span class="hljs-number">15px</span>, white <span class="hljs-number">12px</span>, transparent <span class="hljs-number">13px</span>);
+    }
+}
+</code></pre>
+<p>这里我制作了一个简单的 Gif 示意图：</p>
+<p align="center"><img alt="" src="assets/3fe7466db395410f.jpg"/></p>
+<p>利用这个技巧，我们还可以实现波浪下划线：</p>
+<p align="center"><img alt="" src="assets/9c5b573f7f405e3a.jpg"/></p>
+<p>嗯，没错，它其实也是两层径向渐变实现的。拆解一下，就是这样：</p>
+<p align="center"><img alt="" src="assets/8323edf079080e70.jpg"/></p>
+<p>这里，我用两种颜色区分两段渐变，应该非常好理解了。</p>
+<p>相较于使用 <code>text-decoration</code> 实现的下划线而言，使用渐变实现的优势是它的下划线可以再添加上动画，像是这样：</p>
+<p align="center"><img alt="" src="assets/ec24f2a3f2369364.jpg"/></p>
+<p>这里利用的是 <code>background-position</code> 的变化，实现的 hover 效果。伪代码如下：</p>
+<pre><code class="hljs language-css"><span class="hljs-selector-class">.flow-wave</span> {
+    <span class="hljs-attribute">background</span>: 
+        <span class="hljs-built_in">radial-gradient</span>(circle at <span class="hljs-number">10px</span> -<span class="hljs-number">7px</span>, transparent <span class="hljs-number">8px</span>, currentColor <span class="hljs-number">8px</span>, currentColor <span class="hljs-number">9px</span>, transparent <span class="hljs-number">9px</span>) repeat-x,
+        <span class="hljs-built_in">radial-gradient</span>(circle at <span class="hljs-number">10px</span> <span class="hljs-number">27px</span>, transparent <span class="hljs-number">8px</span>, currentColor <span class="hljs-number">8px</span>, currentColor <span class="hljs-number">9px</span>, transparent <span class="hljs-number">9px</span>) repeat-x;
+    <span class="hljs-attribute">background-size</span>: <span class="hljs-number">20px</span> <span class="hljs-number">20px</span>;
+    <span class="hljs-attribute">background-position</span>: -<span class="hljs-number">10px</span> <span class="hljs-built_in">calc</span>(<span class="hljs-number">100%</span> + <span class="hljs-number">16px</span>), <span class="hljs-number">0</span> <span class="hljs-built_in">calc</span>(<span class="hljs-number">100%</span> - <span class="hljs-number">4px</span>);
+}
+<span class="hljs-selector-class">.flow-wave</span><span class="hljs-selector-pseudo">:hover</span> {
+    <span class="hljs-attribute">animation</span>: waveFlow <span class="hljs-number">1s</span> infinite linear;
+}
+<span class="hljs-keyword">@keyframes</span> waveFlow {
+    <span class="hljs-selector-tag">from</span> { <span class="hljs-attribute">background-position</span>-x: -<span class="hljs-number">10px</span>, <span class="hljs-number">0</span>; }
+    <span class="hljs-selector-tag">to</span> { <span class="hljs-attribute">background-position</span>-x: -<span class="hljs-number">30px</span>, -<span class="hljs-number">20px</span>; }
+}
+</code></pre>
+<blockquote>
+<p>完整的代码，你可以戳这里：</p>
+<ul>
+<li><a href="https://codepen.io/Chokcoco/pen/vQLQXp" rel="nofollow noopener noreferrer" target="_blank">CodePen Demo -- 优惠券波浪造型(coupon)</a></li>
+<li><a href="https://codepen.io/Chokcoco/pen/vMyBQe" rel="nofollow noopener noreferrer" target="_blank">CodePen Demo -- 渐变实现波浪下划线及动画</a></li>
+</ul>
+</blockquote>
+<p>总结一下，这里我们又得到了两个技巧：</p>
+<ol>
+<li>预留衔接空间消除渐变产生的锯齿；</li>
+<li>利用多层渐变的组合，重叠在一起拼出想要的图形。</li>
+</ol>
+<h2><code>conic-gradient</code> 角向渐变（圆锥渐变）</h2>
+<p>OK，接下来，我们再聊聊比较晚进入大家视野的 <code>conic-gradient</code> 角向渐变，在更早之前，它也被翻译成圆锥渐变。</p>
+<p>看看它最简单的 API：</p>
+<pre><code class="hljs language-css">{
+    <span class="hljs-attribute">background</span>: <span class="hljs-built_in">conic-gradient</span>(deeppink, yellowgreen);
+}
+</code></pre>
+<p align="center"><img alt="" src="assets/98b12c2bc0fcaa49.jpg"/></p>
+<p>那么它和另外两个渐变的区别在哪里呢？</p>
+<ul>
+<li><code>linear-gradient</code> 线性渐变的方向是一条直线，可以是任何角度。</li>
+<li><code>radial-gradient</code> 径向渐变是从圆心点以椭圆形状向外扩散。</li>
+</ul>
+<p>而角向渐变从<strong>渐变的圆心</strong>、<strong>渐变起始角度</strong>以及<strong>渐变方向</strong>上来说，是这样的：</p>
+<p align="center"><img alt="" src="assets/315d9b236137daa4.jpg"/></p>
+<p>这里要划重点啦！从图中可以看到，角向渐变的起始圆心点、起始角度和渐变方向为：</p>
+<ul>
+<li>起始点是图形中心；</li>
+<li>默认渐变角度 0deg 是从上方垂直于圆心的；</li>
+<li>渐变方向以顺时针方向绕中心实现。</li>
+</ul>
+<p>当然，我们也可以控制角向渐变的<strong>起始角度</strong>以及<strong>角向渐变的圆心</strong>。稍微改一下上述代码：</p>
+<pre><code class="hljs language-css">{
+    <span class="hljs-attribute">background</span>: <span class="hljs-built_in">conic-gradient</span>(from <span class="hljs-number">270deg</span> at <span class="hljs-number">50px</span> <span class="hljs-number">50px</span>, deeppink, yellowgreen);
+}
+</code></pre>
+<p>效果如下：</p>
+<p align="center"><img alt="" src="assets/366cd8308fb1a1d3.jpg"/></p>
+<p>我们改变了<strong>起始角度</strong>以及<strong>角向渐变的圆心</strong>：通过 <code>from 270deg at 50px 50px</code>，我们设定了角向渐变的圆心为图案的 <code>50px 50px</code> 处，设定了初始角度为 <code>270deg</code>。</p>
+<p>当然，上述的 6 个技巧对于角向渐变而言，也是一样适用的。在继续讨论渐变的技巧之前，由于大部分同学对角向渐变还比较陌生，因此这里我们再好好学习学习角向渐变的<strong>一些特性</strong>。</p>
+<h3>使用 <code>conic-gradient</code> 实现颜色表盘</h3>
+<p>从上面了解了 <code>conic-gradient</code> 最简单的用法，我们使用它实现一个最简单的<strong>颜色表盘</strong>。</p>
+<p><code>conic-gradient</code> 不仅仅只是从一种颜色渐变到另一种颜色，与另外两个渐变一样，可以实现多颜色的过渡渐变。</p>
+<p>由此，想到了彩虹，我们可以依次列出 <code>赤橙黄绿青蓝紫</code> 七种颜色：<code>conic-gradient: (red, orange, yellow, green, teal, blue, purple)</code>。</p>
+<p>上面表示，在角向渐变的过程中，颜色从设定的第一个 <code>red</code> 开始，渐变到 <code>orange</code> ，再到 <code>yellow</code> ，一直到最后设定的 <code>purple</code> 。并且每一个区间是等分的。</p>
+<p>我们再给加上 <code>border-radius: 50%</code> ，假设我们的 CSS 如下：</p>
+<pre><code class="hljs language-css">{
+    <span class="hljs-attribute">width</span>: <span class="hljs-number">200px</span>;
+    <span class="hljs-attribute">height</span>: <span class="hljs-number">200px</span>;
+    <span class="hljs-attribute">border-radius</span>: <span class="hljs-number">50%</span>;
+    <span class="hljs-attribute">background</span>: <span class="hljs-built_in">conic-gradient</span>(red, orange, yellow, green, teal, blue, purple);
+}
+</code></pre>
+<p>看看效果：</p>
+<p align="center"><img alt="" src="assets/61e7efe702b11f85.jpg"/></p>
+<p>Wow，已经有了初步形状了。但是，总感觉哪里不大自然。</p>
+<p>问题出在哪里呢？一是颜色不够丰富不够明亮，二是起始处与结尾处衔接不够自然。再稍微调整一下。</p>
+<p>我们知道，表示颜色的方法，除了 <code>rgb()</code> 颜色表示法之外，还有 <code>hsl()</code> 表示法。</p>
+<blockquote>
+<p><code>hsl()</code> 被定义为色相-饱和度-明度（Hue-Saturation-Lightness）。</p>
+</blockquote>
+<ul>
+<li>色相（H）是色彩的基本属性，就是平常所说的颜色名称，如红色、黄色等。</li>
+<li>饱和度（S）是指色彩的纯度，越高色彩越纯，低则逐渐变灰，取 0~100% 的数值。</li>
+<li>明度（V），亮度（L），取 0～100%。</li>
+</ul>
+<p>这里，我们通过改变色相得到一个较为明亮完整的颜色色系。</p>
+<p>也就是采用这样一个过渡 <code>hsl(0%, 100%, 50%)</code> --&gt; <code>hsl(100%, 100%, 50%)</code>，中间只改变色相，生成 20 个过渡状态。借助 SCSS ，CSS 语法如下：</p>
+<pre><code class="hljs language-scss"><span class="hljs-variable">$colors</span>: ();
+<span class="hljs-variable">$totalStops</span>:<span class="hljs-number">20</span>;
+
+<span class="hljs-keyword">@for</span> <span class="hljs-variable">$i</span> from <span class="hljs-number">0</span> through <span class="hljs-variable">$totalStops</span>{
+    <span class="hljs-variable">$colors</span>: <span class="hljs-built_in">append</span>(<span class="hljs-variable">$colors</span>, <span class="hljs-built_in">hsl</span>(<span class="hljs-variable">$i</span> *(<span class="hljs-number">360deg</span>/<span class="hljs-variable">$totalStops</span>), <span class="hljs-number">100%</span>, <span class="hljs-number">50%</span>), comma);
+}
+
+<span class="hljs-selector-class">.colors</span> {
+    <span class="hljs-attribute">width</span>: <span class="hljs-number">200px</span>;
+    <span class="hljs-attribute">height</span>: <span class="hljs-number">200px</span>;
+    <span class="hljs-attribute">background</span>: <span class="hljs-built_in">conic-gradient</span>(<span class="hljs-variable">$colors</span>);
+    <span class="hljs-attribute">border-radius</span>: <span class="hljs-number">50%</span>;
+}
+</code></pre>
+<p>得到如下效果图，这次的效果很好：</p>
+<p align="center"><img alt="" src="assets/ad1b8f523055640f.jpg"/></p>
+<blockquote>
+<p>完整代码戳这里：<a href="https://codepen.io/Chokcoco/pen/LLLWEy" rel="nofollow noopener noreferrer" target="_blank">CodePen Demo -- conic-gradinet colors</a></p>
+</blockquote>
+<h3>角向渐变配合百分比使用</h3>
+<p>当然，我们可以更加具体地指定角向渐变每一段的比例，<strong>配合百分比</strong>，可以很轻松地实现饼图。</p>
+<p>假设我们有如下 CSS：</p>
+<pre><code class="hljs language-css">{
+    <span class="hljs-attribute">width</span>: <span class="hljs-number">200px</span>;
+    <span class="hljs-attribute">height</span>: <span class="hljs-number">200px</span>;
+    <span class="hljs-attribute">background</span>: <span class="hljs-built_in">conic-gradient</span>(deeppink <span class="hljs-number">0</span>, deeppink <span class="hljs-number">30%</span>, yellowgreen <span class="hljs-number">30%</span>, yellowgreen <span class="hljs-number">70%</span>, teal <span class="hljs-number">70%</span>, teal <span class="hljs-number">100%</span>);
+    <span class="hljs-attribute">border-radius</span>: <span class="hljs-number">50%</span>;
+}
+</code></pre>
+<p>上图，我们分别指定了 0~30%、30%~70%、70%~100% 三个区间的颜色分别为 <code>deeppink（深红）</code>、<code>yellowgreen（黄绿）</code> 以及 <code>teal（青）</code> ，可以得到如下饼图：</p>
+<p align="center"><img alt="" src="assets/3bb66f3aa78e4fd1.jpg"/></p>
+<p>当然，上面只是百分比的第一种写法，还有另一种写法也能实现：</p>
+<pre><code class="hljs language-css">{
+    <span class="hljs-attribute">background</span>: <span class="hljs-built_in">conic-gradient</span>(deeppink <span class="hljs-number">0</span> <span class="hljs-number">30%</span>, yellowgreen <span class="hljs-number">0</span> <span class="hljs-number">70%</span>, teal <span class="hljs-number">0</span> <span class="hljs-number">100%</span>);
+}
+</code></pre>
+<p>这里表示：</p>
+<ol>
+<li>0～30% 的区间使用 <code>deeppink</code>；</li>
+<li>0～70% 的区间使用 <code>yellowgreen</code>；</li>
+<li>0～100% 的区间使用 <code>teal</code>。</li>
+</ol>
+<p>而且，先定义的颜色的层叠在后定义的颜色之上。</p>
+<blockquote>
+<p>完整的代码你可以戳这里：<a href="https://codepen.io/Chokcoco/pen/awwGQy" rel="nofollow noopener noreferrer" target="_blank">CodePen Demo -- use proportion in conic-gradient</a></p>
+</blockquote>
+<h3>角向渐变配合 <code>background-size</code> 使用</h3>
+<p>使用了百分比控制了区间，再配合使用 <code>background-size</code> 就可以实现各种贴图啦。</p>
+<p>我们首先实现一个基础角向渐变图形，如下：</p>
+<pre><code class="hljs language-css">{
+    <span class="hljs-attribute">width</span>: <span class="hljs-number">250px</span>;
+    <span class="hljs-attribute">height</span>: <span class="hljs-number">250px</span>;
+    <span class="hljs-attribute">margin</span>: <span class="hljs-number">50px</span> auto;
+    <span class="hljs-attribute">background</span>: <span class="hljs-built_in">conic-gradient</span>(<span class="hljs-number">#000</span> <span class="hljs-number">12.5%</span>, <span class="hljs-number">#fff</span> <span class="hljs-number">0</span> <span class="hljs-number">37.5%</span>, <span class="hljs-number">#000</span> <span class="hljs-number">0</span> <span class="hljs-number">62.5%</span>, <span class="hljs-number">#fff</span> <span class="hljs-number">0</span> <span class="hljs-number">87.5%</span>, <span class="hljs-number">#000</span> <span class="hljs-number">0</span>);
+}
+</code></pre>
+<p>效果图：</p>
+<p align="center"><img alt="" src="assets/eb50ec4fea32b57b.jpg"/></p>
+<p>再加上 <code>background-size: 50px 50px;</code>，也就是：</p>
+<pre><code class="hljs language-css">{
+    <span class="hljs-attribute">width</span>: <span class="hljs-number">250px</span>;
+    <span class="hljs-attribute">height</span>: <span class="hljs-number">250px</span>;
+    <span class="hljs-attribute">margin</span>: <span class="hljs-number">50px</span> auto;
+    <span class="hljs-attribute">background</span>: <span class="hljs-built_in">conic-gradient</span>(<span class="hljs-number">#000</span> <span class="hljs-number">12.5%</span>, <span class="hljs-number">#fff</span> <span class="hljs-number">0</span> <span class="hljs-number">37.5%</span>, <span class="hljs-number">#000</span> <span class="hljs-number">0</span> <span class="hljs-number">62.5%</span>, <span class="hljs-number">#fff</span> <span class="hljs-number">0</span> <span class="hljs-number">87.5%</span>, <span class="hljs-number">#000</span> <span class="hljs-number">0</span>);
+    <span class="hljs-attribute">background-size</span>: <span class="hljs-number">50px</span> <span class="hljs-number">50px</span>;
+}
+</code></pre>
+<p>得到：</p>
+<p align="center"><img alt="" src="assets/5428b1b38d1ab50b.jpg"/></p>
+<blockquote>
+<p>完整代码戳这里：<a href="https://codepen.io/Chokcoco/pen/dRRKqB" rel="nofollow noopener noreferrer" target="_blank">CodePen Demo -- conic-gradient wallpaper</a></p>
+</blockquote>
+<h3>重复角向渐变 <code>repeating-conic-gradient</code></h3>
+<p>与线性渐变及径向渐变一样，角向渐变也是存在重复角向渐变 <code>repeat-conic-gradient</code> 的。</p>
+<p>我们假设希望不断重复的片段是 0~30° 的一个片段，它的 CSS 代码是 <code>conic-gradient(deeppink 0 15deg, yellowgreen 0 30deg)</code>。</p>
+<p align="center"><img alt="" src="assets/86389ea9f6ed77bc.jpg"/></p>
+<p>那么，使用了 <code>repeating-conic-gradient</code> 之后，会自动填充满整个区域，CSS 代码如下：</p>
+<pre><code class="hljs language-css">{
+    <span class="hljs-attribute">width</span>: <span class="hljs-number">200px</span>;
+    <span class="hljs-attribute">height</span>: <span class="hljs-number">200px</span>;
+    <span class="hljs-attribute">background</span>: <span class="hljs-built_in">repeating-conic-gradient</span>(deeppink <span class="hljs-number">0</span> <span class="hljs-number">15deg</span>, yellowgreen <span class="hljs-number">0</span> <span class="hljs-number">30deg</span>);
+    <span class="hljs-attribute">border</span>: <span class="hljs-number">1px</span> solid <span class="hljs-number">#000</span>;
+}
+</code></pre>
+<p align="center"><img alt="" src="assets/782a2dfe58d4a6e7.jpg"/></p>
+<blockquote>
+<p>完整代码戳这里：<a href="https://codepen.io/Chokcoco/pen/ZyyMBG" rel="nofollow noopener noreferrer" target="_blank">CodePen Demo -- repeating-conic-gradient</a></p>
+</blockquote>
+<h3>技巧七：利用角向渐变 repeat 配合 position 完成特殊图案</h3>
+<p>好，我们回归渐变的技巧。上面我们有利用角向渐变，实现这样一个图形：</p>
+<pre><code class="hljs language-css">{
+    <span class="hljs-attribute">background</span>: <span class="hljs-built_in">conic-gradient</span>(from <span class="hljs-number">270deg</span> at <span class="hljs-number">50px</span> <span class="hljs-number">50px</span>, deeppink, yellowgreen);
+}
+</code></pre>
+<p>效果如下：</p>
+<p align="center"><img alt="" src="assets/4627cb2502adc594.jpg"/></p>
+<p>我们改变了<strong>起始角度</strong>以及<strong>角向渐变的圆心</strong>：通过 <code>from 270deg at 50px 50px</code>，我们设定了角向渐变的圆心为图案的 <code>50px 50px</code> 处，设定了初始角度为 <code>270deg</code>。</p>
+<p>好，简单改造一下代码：</p>
+<pre><code class="hljs language-css"><span class="hljs-selector-tag">div</span> {
+    <span class="hljs-attribute">margin</span>: auto;
+    <span class="hljs-attribute">width</span>: <span class="hljs-number">200px</span>;
+    <span class="hljs-attribute">height</span>: <span class="hljs-number">200px</span>;
+    <span class="hljs-attribute">background</span>: <span class="hljs-built_in">conic-gradient</span>(from <span class="hljs-number">270deg</span> at <span class="hljs-number">50px</span> <span class="hljs-number">50px</span>, deeppink <span class="hljs-number">0%</span>, deeppink <span class="hljs-number">90deg</span>, transparent <span class="hljs-number">90deg</span>, transparent 
+ <span class="hljs-number">360deg</span>);
+    <span class="hljs-attribute">border</span>: <span class="hljs-number">1px</span> solid <span class="hljs-number">#000</span>;
+}
+</code></pre>
+<p>效果如下：</p>
+<p align="center"><img alt="" src="assets/badf7b1c4190c81c.jpg"/></p>
+<p><strong>起始角度</strong>以及<strong>角向渐变的圆心</strong>没有改变，但是只让前 <code>90deg</code> 的图形为粉色，而后 <code>270deg</code> 的图形，设置为了透明色。</p>
+<p>我们利用角向渐变，在图像内部，又实现了一个小的矩形！</p>
+<p>接下来，我们再给上述图形，增加一个 <code>background-position: -25px, -25px</code>：</p>
+<pre><code class="hljs language-css"><span class="hljs-selector-tag">div</span> {
+    <span class="hljs-attribute">margin</span>: auto;
+    <span class="hljs-attribute">width</span>: <span class="hljs-number">200px</span>;
+    <span class="hljs-attribute">height</span>: <span class="hljs-number">200px</span>;
+    <span class="hljs-attribute">background</span>: <span class="hljs-built_in">conic-gradient</span>(from <span class="hljs-number">270deg</span> at <span class="hljs-number">50px</span> <span class="hljs-number">50px</span>, deeppink <span class="hljs-number">0%</span>, deeppink <span class="hljs-number">90deg</span>, transparent <span class="hljs-number">90deg</span>, transparent 
+ <span class="hljs-number">360deg</span>);
+    <span class="hljs-attribute">background-position</span>: -<span class="hljs-number">25px</span> -<span class="hljs-number">25px</span>;
+    <span class="hljs-attribute">border</span>: <span class="hljs-number">1px</span> solid <span class="hljs-number">#000</span>;
+}
+</code></pre>
+<p>这样，我们就神奇地得到了这样一个图形：</p>
+<p align="center"><img alt="" src="assets/1852417c2f0ef976.jpg"/></p>
+<p>为什么会有这样一种现象？如果我们在代码中加入 <code>background-repeat: no-repeat</code>：</p>
+<pre><code class="hljs language-css"><span class="hljs-selector-tag">div</span> {
+    <span class="hljs-attribute">margin</span>: auto;
+    <span class="hljs-attribute">width</span>: <span class="hljs-number">200px</span>;
+    <span class="hljs-attribute">height</span>: <span class="hljs-number">200px</span>;
+    <span class="hljs-attribute">background</span>: <span class="hljs-built_in">conic-gradient</span>(from <span class="hljs-number">270deg</span> at <span class="hljs-number">50px</span> <span class="hljs-number">50px</span>, deeppink <span class="hljs-number">0%</span>, deeppink <span class="hljs-number">90deg</span>, transparent <span class="hljs-number">90deg</span>, transparent 
+ <span class="hljs-number">360deg</span>);
+    <span class="hljs-attribute">background-position</span>: -<span class="hljs-number">25px</span> -<span class="hljs-number">25px</span>;
+    <span class="hljs-attribute">background-repeat</span>: no-repeat;
+    <span class="hljs-attribute">border</span>: <span class="hljs-number">1px</span> solid <span class="hljs-number">#000</span>;
+}
+</code></pre>
+<p>那么就只会剩下左上角一个角：</p>
+<p align="center"><img alt="" src="assets/05be8e9f24dc4750.jpg"/></p>
+<p>因此，<strong>这里实际上利用了渐变图形默认会 repeat 的特性，去掉</strong> <strong><code>background-repeat: no-repeat</code></strong> <strong>实际上是这么个意思</strong>：</p>
+<p align="center"><img alt="" src="assets/f1591e9b8eb7a05d.jpg"/></p>
+<p>理解了这张图，也就理解了这个技巧的核心所在！</p>
+<p>利用渐变图案默认 repeat 的特性，配合 <code>background-position</code> 对图形进行一个位移，使其可以在图形的其他侧边出现，以完成特殊图案！</p>
+<p>好，上述的技巧，我们再演练一次。现在，我们需要实现这样一个图形：</p>
+<p align="center"><img alt="" src="assets/f8a78d5d255353db.jpg"/></p>
+<p>可以实现的方式有很多，譬如：</p>
+<ol>
+<li>两个矩形进行叠加；</li>
+<li>使用 <code>clip-path</code>实现。</li>
+</ol>
+<p>当然都是可以的，但是，我们借助上面提到的角向渐变这个技巧，应该怎么做呢？</p>
+<p>也是一样的，首先，利用角向渐变实现这样一个图形：</p>
+<pre><code class="hljs language-css"><span class="hljs-selector-tag">div</span> {
+    <span class="hljs-attribute">width</span>: <span class="hljs-number">100px</span>;
+    <span class="hljs-attribute">height</span>: <span class="hljs-number">100px</span>;
+    <span class="hljs-attribute">background</span>: <span class="hljs-built_in">conic-gradient</span>(from <span class="hljs-number">270deg</span> at <span class="hljs-number">40px</span> <span class="hljs-number">40px</span>, <span class="hljs-number">#fff</span> <span class="hljs-number">0</span>, <span class="hljs-number">#fff</span> <span class="hljs-number">90deg</span>, transparent <span class="hljs-number">90deg</span>, transparent <span class="hljs-number">360deg</span>) <span class="hljs-number">#000</span>;
+}
+</code></pre>
+<p>效果如下：</p>
+<p align="center"><img alt="" src="assets/539b941aa10cc974.jpg"/></p>
+<p>左上角的白色块，就是利用了 <code>conic-gradient(from 270deg at 40px 40px, #fff 0, #fff 90deg, transparent 90deg, transparent 360deg)</code>实现的。</p>
+<p>最后，只需要将左上角利用角向渐变实现的白色块，继续往左上角位移，即可让其在其他 3 个端点出现！</p>
+<pre><code class="hljs language-css"><span class="hljs-selector-tag">div</span> {
+    <span class="hljs-attribute">width</span>: <span class="hljs-number">100px</span>;
+    <span class="hljs-attribute">height</span>: <span class="hljs-number">100px</span>;
+    <span class="hljs-attribute">background</span>: <span class="hljs-built_in">conic-gradient</span>(from <span class="hljs-number">270deg</span> at <span class="hljs-number">40px</span> <span class="hljs-number">40px</span>, <span class="hljs-number">#fff</span> <span class="hljs-number">0</span>, <span class="hljs-number">#fff</span> <span class="hljs-number">90deg</span>, transparent <span class="hljs-number">90deg</span>, transparent <span class="hljs-number">360deg</span>) <span class="hljs-number">#000</span>;
+    <span class="hljs-attribute">background-position</span>: -<span class="hljs-number">20px</span> -<span class="hljs-number">20px</span>;
+}
+</code></pre>
+<p>这样，就完美实现了我们想要的图形：</p>
+<p align="center"><img alt="" src="assets/37a75ba6d315b858.jpg"/></p>
+<p>完整代码戳这里：<a href="https://codepen.io/Chokcoco/pen/xxQGpwK" rel="nofollow noopener noreferrer" target="_blank">CodePen Demo - Conic Gradient Skill</a></p>
+<h3>技巧八：利用小单位实现造型迥异的图案</h3>
+<p>这里介绍一种利用一些极小的单位，只需短短几行代码，即可产生出美妙而又有意思的背景效果的方式。</p>
+<p>首先，我们使用 <code>repeating-conic-gradient</code> 多重角向渐变实现一个简单的图形，代码示意如下：</p>
+<pre><code class="hljs language-html"><span class="hljs-tag">&lt;<span class="hljs-name">div</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+</code></pre>
+<pre><code class="hljs language-css"><span class="hljs-selector-tag">div</span> {
+    <span class="hljs-attribute">width</span>: <span class="hljs-number">100vw</span>;
+    <span class="hljs-attribute">height</span>: <span class="hljs-number">100vh</span>;
+    <span class="hljs-attribute">background</span>: <span class="hljs-built_in">repeating-conic-gradient</span>(<span class="hljs-number">#fff</span>, <span class="hljs-number">#000</span>, <span class="hljs-number">#fff</span> <span class="hljs-number">30deg</span>);
+}
+</code></pre>
+<p align="center"><img alt="" src="assets/53ed07a1919d462b.jpg"/></p>
+<h4>将 <code>30deg</code> 替换为 <code>0.1deg</code></h4>
+<p>然后，我们用一个非常小的值去替换上述代码中的 <code>30deg</code>，类似于这样：</p>
+<pre><code class="hljs language-css">{
+    <span class="hljs-attribute">background</span>: <span class="hljs-built_in">repeating-conic-gradient</span>(<span class="hljs-number">#fff</span>, <span class="hljs-number">#000</span>, <span class="hljs-number">#fff</span> <span class="hljs-number">0.1deg</span>);
+}
+</code></pre>
+<p>这是什么玩意？脑补一下，这行代码绘制出来的图形会是什么样子？</p>
+<p>看看效果：</p>
+<p align="center"><img alt="" src="assets/248b48ff95ba8bbe.jpg"/></p>
+<p>Wow，不可思议。这里 <code>0.1deg</code> 非常关键，这里的角度越小（小于 1deg 为佳），图形越酷炫，也就是我们说的数量级对背景图形的影响。</p>
+<blockquote>
+<p>完整的代码戳这里：<a href="https://codepen.io/Chokcoco/pen/yLajLaM" rel="nofollow noopener noreferrer" target="_blank">CodePen -- One Line CSS Pattern</a></p>
+</blockquote>
+<h4>多重径向渐变 &amp; 多重角向渐变，配合小单位实现有意思的背景</h4>
+<p>利用上述的一些小技巧，我们利用多重径向渐变（repeating-radial-gradient）、多重角向渐变（repeating-conic-gradient）就可以生成一些非常有意思的背景图片。</p>
+<p>再简单罗列一些：</p>
+<pre><code class="hljs language-css"><span class="hljs-selector-tag">div</span> {
+    <span class="hljs-attribute">background-image</span>: <span class="hljs-built_in">repeating-radial-gradient</span>(
+        circle at center center,
+        <span class="hljs-built_in">rgb</span>(<span class="hljs-number">241</span>, <span class="hljs-number">43</span>, <span class="hljs-number">239</span>),
+        <span class="hljs-built_in">rgb</span>(<span class="hljs-number">239</span>, <span class="hljs-number">246</span>, <span class="hljs-number">244</span>) <span class="hljs-number">3px</span>
+    );
+}
+</code></pre>
+<p align="center"><img alt="" src="assets/5f3020db9f7e45ae.jpg"/></p>
+<pre><code class="hljs language-css"><span class="hljs-selector-tag">div</span> {
+    <span class="hljs-attribute">background-image</span>: <span class="hljs-built_in">repeating-radial-gradient</span>(
+        circle at <span class="hljs-number">15%</span> <span class="hljs-number">30%</span>,
+        <span class="hljs-built_in">rgb</span>(<span class="hljs-number">4</span>, <span class="hljs-number">4</span>, <span class="hljs-number">0</span>),
+        <span class="hljs-built_in">rgb</span>(<span class="hljs-number">52</span>, <span class="hljs-number">72</span>, <span class="hljs-number">197</span>),
+        <span class="hljs-built_in">rgb</span>(<span class="hljs-number">115</span>, <span class="hljs-number">252</span>, <span class="hljs-number">224</span>),
+        <span class="hljs-built_in">rgb</span>(<span class="hljs-number">116</span>, <span class="hljs-number">71</span>, <span class="hljs-number">5</span>),
+        <span class="hljs-built_in">rgb</span>(<span class="hljs-number">223</span>, <span class="hljs-number">46</span>, <span class="hljs-number">169</span>),
+        <span class="hljs-built_in">rgb</span>(<span class="hljs-number">0</span>, <span class="hljs-number">160</span>, <span class="hljs-number">56</span>),
+        <span class="hljs-built_in">rgb</span>(<span class="hljs-number">234</span>, <span class="hljs-number">255</span>, <span class="hljs-number">0</span>) <span class="hljs-number">2px</span>
+    );
+}
+</code></pre>
+<p align="center"><img alt="" src="assets/5964508424b90205.jpg"/></p>
+<pre><code class="hljs language-css"><span class="hljs-selector-tag">div</span> {
+    <span class="hljs-attribute">background-image</span>: <span class="hljs-built_in">repeating-radial-gradient</span>(
+        circle at center center,
+        <span class="hljs-built_in">rgb</span>(<span class="hljs-number">81</span>, <span class="hljs-number">9</span>, <span class="hljs-number">72</span>),
+        <span class="hljs-built_in">rgb</span>(<span class="hljs-number">72</span>, <span class="hljs-number">90</span>, <span class="hljs-number">223</span>),
+        <span class="hljs-built_in">rgb</span>(<span class="hljs-number">80</span>, <span class="hljs-number">0</span>, <span class="hljs-number">34</span>),
+        <span class="hljs-built_in">rgb</span>(<span class="hljs-number">34</span>, <span class="hljs-number">134</span>, <span class="hljs-number">255</span>),
+        <span class="hljs-built_in">rgb</span>(<span class="hljs-number">65</span>, <span class="hljs-number">217</span>, <span class="hljs-number">176</span>),
+        <span class="hljs-built_in">rgb</span>(<span class="hljs-number">241</span>, <span class="hljs-number">15</span>, <span class="hljs-number">15</span>),
+        <span class="hljs-built_in">rgb</span>(<span class="hljs-number">148</span>, <span class="hljs-number">213</span>, <span class="hljs-number">118</span>) <span class="hljs-number">0.1px</span>
+    );
+}
+</code></pre>
+<p align="center"><img alt="" src="assets/7e734e20c1bff9aa.jpg"/></p>
+<pre><code class="hljs language-css"><span class="hljs-selector-tag">div</span> {
+    <span class="hljs-attribute">background-image</span>: <span class="hljs-built_in">repeating-radial-gradient</span>(
+        ellipse at center center,
+        <span class="hljs-built_in">rgb</span>(<span class="hljs-number">75</span>, <span class="hljs-number">154</span>, <span class="hljs-number">242</span>),
+        <span class="hljs-built_in">rgb</span>(<span class="hljs-number">64</span>, <span class="hljs-number">135</span>, <span class="hljs-number">228</span>),
+        <span class="hljs-built_in">rgb</span>(<span class="hljs-number">54</span>, <span class="hljs-number">117</span>, <span class="hljs-number">214</span>),
+        <span class="hljs-built_in">rgb</span>(<span class="hljs-number">43</span>, <span class="hljs-number">98</span>, <span class="hljs-number">200</span>),
+        <span class="hljs-built_in">rgb</span>(<span class="hljs-number">33</span>, <span class="hljs-number">79</span>, <span class="hljs-number">185</span>),
+        <span class="hljs-built_in">rgb</span>(<span class="hljs-number">22</span>, <span class="hljs-number">60</span>, <span class="hljs-number">171</span>),
+        <span class="hljs-built_in">rgb</span>(<span class="hljs-number">12</span>, <span class="hljs-number">42</span>, <span class="hljs-number">157</span>),
+        <span class="hljs-built_in">rgb</span>(<span class="hljs-number">1</span>, <span class="hljs-number">23</span>, <span class="hljs-number">143</span>) <span class="hljs-number">0.01px</span>
+    );
+}
+</code></pre>
+<p align="center"><img alt="" src="assets/64613a158578dd60.jpg"/></p>
+<p>看，利用小单位实现的图形，视觉上别有一番意思，当然，更多有意思的图形可以下来自己尝试尝试。</p>
+<blockquote>
+<p>完整的 Demo 代码，你可以戳进这里看看：<a href="https://codepen.io/Chokcoco/pen/MWJXKXE" rel="nofollow noopener noreferrer" target="_blank">CodePen Demo -- Magic Gradient Art</a></p>
+</blockquote>
+<h2>总结一下</h2>
+<p>OK，本文篇幅已经非常之长了。我们再来归纳一下在背景中关于渐变的一些技巧。</p>
+<ol>
+<li>渐变的颜色可以是透明色。</li>
+<li>渐变可以是从一种颜色直接到另外一种颜色，不需要有过渡状态。</li>
+<li>渐变是可以叠加多层的。</li>
+<li>利用 repeating-linear-gradient 节省代码，实现片段的重复。</li>
+<li>预留衔接空间消除渐变产生的锯齿。</li>
+<li>利用多层渐变的组合，重叠在一起拼出想要的图形。</li>
+<li>利用角向渐变 Repeat 配合 position 完成特殊图案。</li>
+<li>利用小单位实现造型迥异的图案。</li>
+</ol>
+<p>关于 CSS 背景还有非常多有意思的知识点没有讲完，背景家族的 <code>background-clip</code>、<code>mask</code> 等都还没有登场，我们将会再下一章节讲述更多关于背景的技巧，将会结合实战呈现 CSS 背景更有意思的一面！</p>
+<p>好的，本章节到此结束，大伙还有什么疑问，可以在评论区一起讨论。</p>
+</body></html>
